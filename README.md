@@ -5,9 +5,30 @@
 > 看到网页上的二维码，顺手一框就地识别；结果一键复制、连续扫、可导出。侧边栏还能本地生成二维码。**全程不联网、不落盘、不收集任何数据。**
 
 ![Manifest V3](https://img.shields.io/badge/Manifest-V3-blue.svg)
+![Userscript](https://img.shields.io/badge/Userscript-Tampermonkey-blue.svg)
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 ![Version](https://img.shields.io/badge/version-1.2.1-green.svg)
 [![Releases](https://img.shields.io/badge/download-releases-blue)](https://github.com/zexjpg/ShunQR/releases)
+
+---
+
+## 两种形态，任选其一
+
+| | 浏览器扩展（Manifest V3） | 油猴脚本（Tampermonkey） |
+|---|---|---|
+| 安装 | 开发者模式加载 / Release zip | 装好油猴，粘贴单个 `.user.js` |
+| 界面 | 右侧边栏 | 页面内浮动面板 + 右键菜单 |
+| 识别范围 | 任意屏幕区域截图识别 | 框内图片元素 / 右键原图 / 粘贴 |
+| 原图跨域 | 需授权全站权限 | 油猴天然支持 |
+
+**油猴脚本版**（推荐只想扫码 / 不想装扩展的用户）：见 [`userscript/`](userscript/) 目录，两个版本任选其一，**不要同时装**：
+
+- [ShunQR-Full.user.js](userscript/dist/ShunQR-Full.user.js) — ZXing WASM 内联，全码制（QR / DataMatrix / PDF417 / 一维码），约 1.4 MB
+- [ShunQR-Lite.user.js](userscript/dist/ShunQR-Lite.user.js) — jsQR 纯 JS，仅 QR Code，约 378 KB，更轻更稳
+
+日常只扫普通二维码用 Lite 即可；需要扫一维码 / PDF417 时用 Full。两个版本共用同一套界面和历史：右键图片识别、`Shift + 右键` 呼出菜单、面板可拖动、历史导出 CSV/TSV/JSON、本地生成二维码。完整用法见 [油猴版 README](userscript/README.md)。
+
+> 下文主要介绍扩展版；油猴版的差异与限制以 `userscript/README.md` 为准。
 
 ---
 
@@ -90,7 +111,8 @@
 ├── content/scan.js        # 内容脚本：暗色遮罩 + 拖框选区
 ├── gen/                   # 生成面板的 UI/渲染/交互逻辑
 ├── vendor/                # 第三方解码/编码库（ZXing WASM、qrcode）
-└── icons/                 # 16/32/48/128 png
+├── icons/                 # 16/32/48/128 png
+└── userscript/            # 油猴脚本版：源码、构建脚本、两个成品 .user.js、说明
 ```
 
 ## 许可证
@@ -101,4 +123,4 @@
 
 ## English
 
-**ShunQR (顺手码)** is a fully local QR / barcode scanner & generator browser extension (Manifest V3, Chrome / Edge). Frame any on-screen QR code to decode it instantly; batch-scan with history and CSV/TSV/JSON export; generate QR codes from text, URLs, vCards or WiFi in the side panel. **No network, no telemetry, nothing written to disk.** The decoder is ZXing compiled to WebAssembly and bundled inside the package — no remote code is ever fetched. Licensed under MIT.
+**ShunQR (顺手码)** is a fully local QR / barcode scanner & generator, available both as a Manifest V3 browser extension (Chrome / Edge) and as a single-file Tampermonkey userscript. Frame any on-screen QR code to decode it instantly; batch-scan with history and CSV/TSV/JSON export; generate QR codes from text, URLs, vCards or WiFi. **No network, no telemetry, nothing written to disk.** The decoder is ZXing compiled to WebAssembly and bundled inside the package — no remote code is ever fetched. The userscript edition ships in two builds: Full (all formats, WASM) and Lite (QR only, pure JS). Licensed under MIT.
